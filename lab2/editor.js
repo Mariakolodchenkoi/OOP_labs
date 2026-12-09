@@ -1,4 +1,4 @@
-import { PointShape, LineShape, RectShape, EllipseShape } from './shapes.js';
+import { PointShape, LineShape, RectShape, EllipseShape } from './shape.js';
 
 const MAX_SHAPES = 107; // масив на 107 фігур (7-й варіант)
 
