@@ -30,16 +30,16 @@ export function openWork2Dialog(onSubmit) {
   cancelBtn.textContent = 'Відміна';
 
   // підтвердження вводу: закриваємо вікно і викликаємо колбек
-  okBtn.onclick = () => {
+  okBtn.addEventListener('click', () => {
     const value = input.value;
     closeDialog();
     if (onSubmit) onSubmit(value);
-  };
-
+  });
+  
   // скасування (закриття діалогу без змін)
-  cancelBtn.onclick = () => {
+  cancelBtn.addEventListener('click', () => {
     closeDialog();
-  };
+  });
 
   dialog.append(label, input, okBtn, cancelBtn);
   document.body.append(dialog);

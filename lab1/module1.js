@@ -38,15 +38,15 @@ export function openWork1Dialog(onSelect) {
   cancelBtn.textContent = 'Відміна';
 
   // підтвердження вибору, викликаємо колбек з обраною групою
-  okBtn.onclick = () => {
+  okBtn.addEventListener('click',() => {
     const chosen = select.value;
     closeDialog();
     if (onSelect) onSelect(chosen);
-  };
+  });
 
-  cancelBtn.onclick = () => {
+  cancelBtn.addEventListener('click', () => {
     closeDialog();
-  };
+  });
 
   dialog.append(label, select, okBtn, cancelBtn);
   document.body.append(dialog);
