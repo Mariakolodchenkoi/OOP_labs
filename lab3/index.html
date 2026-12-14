@@ -11,6 +11,8 @@
     .menu.open .dropdown { display: block; }
     .dropdown button { display: block; width: 100%; text-align: left; }
     canvas { display: block; width: 100vw; height: calc(100vh - 30px); }
+    .toolbar { padding: 4px; background: #f5f5f5; }
+    .tool-btn.active { font-weight: bold; }
   </style>
 </head>
 <body>
@@ -24,16 +26,23 @@
     <div class="menu">
       <button class="menu-btn" type="button">Об'єкти</button>
       <div class="dropdown">
-        <button id="cmdPoint" type="button">Крапка</button>
-        <button id="cmdLine" type="button">Лінія</button>
-        <button id="cmdRect" type="button">Прямокутник</button>
-        <button id="cmdEllipse" type="button">Еліпс</button>
+        <button id="cmdPoint" data-type="point" type="button">Крапка</button>
+        <button id="cmdLine" data-type="line" type="button">Лінія</button>
+        <button id="cmdRect" data-type="rect" type="button">Прямокутник</button>
+        <button id="cmdEllipse" data-type="ellipse" type="button">Еліпс</button>
       </div>
     </div>
     <div class="menu">
       <button class="menu-btn" type="button">Довідка</button>
     </div>
   </nav>
+
+  <div class="toolbar">
+    <button class="tool-btn" data-type="point" title="Крапка" type="button">Крапка</button>
+    <button class="tool-btn" data-type="line" title="Лінія" type="button">Лінія</button>
+    <button class="tool-btn" data-type="rect" title="Прямокутник" type="button">Прямокутник</button>
+    <button class="tool-btn" data-type="ellipse" title="Еліпс" type="button">Еліпс</button>
+  </div>
 
   <canvas id="canvas"></canvas>
 
