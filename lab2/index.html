@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+  <meta charset="UTF-8">
+  <title>Лабораторна №2</title>
+  <style>
+    body { margin: 0; }
+    nav { padding: 4px; background: #eee; }
+    .menu { display: inline-block; position: relative; margin-right: 8px; }
+    .dropdown { display: none; position: absolute; top: 100%; left: 0; background: #fff; border: 1px solid #000; }
+    .menu.open .dropdown { display: block; }
+    .dropdown button { display: block; width: 100%; text-align: left; }
+    canvas { display: block; width: 100vw; height: calc(100vh - 30px); }
+  </style>
+</head>
+<body>
+  <nav>
+    <div class="menu">
+      <button class="menu-btn" type="button">Файл</button>
+      <div class="dropdown">
+        <button id="cmdClear" type="button">Очистити</button>
+      </div>
+    </div>
+    <div class="menu">
+      <button class="menu-btn" type="button">Об'єкти</button>
+      <div class="dropdown">
+        <button id="cmdPoint" type="button">Крапка</button>
+        <button id="cmdLine" type="button">Лінія</button>
+        <button id="cmdRect" type="button">Прямокутник</button>
+        <button id="cmdEllipse" type="button">Еліпс</button>
+      </div>
+    </div>
+    <div class="menu">
+      <button class="menu-btn" type="button">Довідка</button>
+    </div>
+  </nav>
+
+  <canvas id="canvas"></canvas>
+
+  <script type="module" src="./lab2.js"></script>
+</body>
+</html>
