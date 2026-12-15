@@ -1,8 +1,9 @@
-import { PointShape, LineShape, RectShape, EllipseShape } from './shape.js';
+import { PointShape, LineShape, RectShape, EllipseShape, LineWithCirclesShape,
+  CubeFrameShape } from './shape.js';
 
 const MAX_SHAPES = 108; // масив на 108 фігур
 
-export class Lab3Editor {
+export class MyEditor {
   constructor(canvas) {
     this.canvas = canvas;
     this.ctx = canvas.getContext('2d');
@@ -31,6 +32,8 @@ export class Lab3Editor {
     if (this.type === 'line') return new LineShape(x, y);
     if (this.type === 'rect') return new RectShape(x, y);
     if (this.type === 'ellipse') return new EllipseShape(x, y);
+    if (this.type === 'line-circles') return new LineWithCirclesShape(x, y);
+    if (this.type === 'cube') return new CubeFrameShape(x, y);
     return new PointShape(x, y);
   }
 
@@ -44,16 +47,14 @@ export class Lab3Editor {
   // ведемо мишу: оновлюємо кінцеву точку і перемальовуємо гумовий слід
   onMove(x, y) {
     if (!this.draft) return;
-    this.draft.x2 = x;
-    this.draft.y2 = y;
+    this.draft.setEnd?.(x, y); // якщо метод setEnd є, оновлюємо внутрішні частини складної фігури
     this.redraw();
   }
 
   // відпускаємо кнопку: записуємо фігуру в масив і прибираємо чернетку
   onUp(x, y) {
     if (!this.draft) return;
-    this.draft.x2 = x;
-    this.draft.y2 = y;
+    this.draft.setEnd?.(x, y);
     this.pcshape[this.count++] = this.draft;
     this.draft = null;
     this.redraw();
