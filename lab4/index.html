@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+  <meta charset="UTF-8">
+  <title>Лабораторна №4</title>
+  <style>
+    body { margin: 0; }
+    nav { padding: 4px; background: #eee; }
+    .menu { display: inline-block; position: relative; margin-right: 8px; }
+    .dropdown { display: none; position: absolute; top: 100%; left: 0; background: #fff; border: 1px solid #000; }
+    .menu.open .dropdown { display: block; }
+    .dropdown button { display: block; width: 100%; text-align: left; }
+    canvas { display: block; width: 100vw; height: calc(100vh - 30px); }
+    .toolbar { display: flex; gap: 6px; padding: 4px; background: #f5f5f5; align-items: center; }
+    .tool-btn { display: inline-flex; align-items: center; justify-content: center; width: 32px; height: 32px; padding: 0; background: #fff; border: 1px solid #666; cursor: pointer; }
+    .tool-btn svg { width: 22px; height: 22px; pointer-events: none; display: block; }
+    .tool-btn.active { outline: 2px solid #000; background: #dce8ff; }
+  </style>
+</head>
+<body>
+  <nav>
+    <div class="menu">
+      <button class="menu-btn" type="button">Файл</button>
+      <div class="dropdown">
+        <button id="cmdClear" type="button">Очистити</button>
+      </div>
+    </div>
+    <div class="menu">
+      <button class="menu-btn" type="button">Об'єкти</button>
+      <div class="dropdown">
+        <button id="cmdPoint" data-type="point" type="button">Крапка</button>
+        <button id="cmdLine" data-type="line" type="button">Лінія</button>
+        <button id="cmdRect" data-type="rect" type="button">Прямокутник</button>
+        <button id="cmdEllipse" data-type="ellipse" type="button">Еліпс</button>
+        <button id="cmdLineWithCircles" data-type="lineWithCircles" type="button">Лінія з кружечками</button>
+        <button id="cmdCube" data-type="cube" type="button">Каркас куба</button>
+      </div>
+    </div>
+    <div class="menu">
+      <button class="menu-btn" type="button">Довідка</button>
+    </div>
+  </nav>
+
+  <div class="toolbar">
+    <button class="tool-btn" data-type="point" title="Крапка" aria-label="Крапка" type="button">
+      <svg viewBox="0 0 24 24" aria-hidden="true">
+        <circle cx="12" cy="12" r="2.5" fill="#000" />
+      </svg>
+    </button>
+    <button class="tool-btn" data-type="line" title="Лінія" aria-label="Лінія" type="button">
+      <svg viewBox="0 0 24 24" aria-hidden="true">
+        <line x1="5" y1="19" x2="19" y2="5" stroke="#000" stroke-width="2" stroke-linecap="round" />
+      </svg>
+    </button>
+    <button class="tool-btn" data-type="rect" title="Прямокутник" aria-label="Прямокутник" type="button">
+      <svg viewBox="0 0 24 24" aria-hidden="true">
+        <rect x="5" y="6" width="14" height="12" fill="none" stroke="#000" stroke-width="2" />
+      </svg>
+    </button>
+    <button class="tool-btn" data-type="ellipse" title="Еліпс" aria-label="Еліпс" type="button">
+      <svg viewBox="0 0 24 24" aria-hidden="true">
+        <ellipse cx="12" cy="12" rx="9" ry="6" fill="none" stroke="#000" stroke-width="2.2" />
+        </svg>
+    </button>
+
+        <button class="tool-btn" data-type="lineWithCircles" title="Лінія з кружечками" aria-label="Лінія з кружечками" type="button">
+      <svg viewBox="0 0 24 24" aria-hidden="true">
+        <line x1="6" y1="18" x2="18" y2="6" stroke="#000" stroke-width="1.8" />
+        <circle cx="6" cy="18" r="2.8" fill="#fff" stroke="#000" stroke-width="1.6" />
+        <circle cx="18" cy="6" r="2.8" fill="#fff" stroke="#000" stroke-width="1.6" />
+      </svg>
+    </button>
+    <button class="tool-btn" data-type="cube" title="Каркас куба" aria-label="Каркас куба" type="button">
+      <svg viewBox="0 0 24 24" aria-hidden="true">
+        <rect x="9" y="4" width="10" height="10" fill="none" stroke="#000" stroke-width="1.6" />
+        <rect x="5" y="9" width="10" height="10" fill="#fff" stroke="#000" stroke-width="1.6" />
+        <line x1="5" y1="9" x2="9" y2="4" stroke="#000" stroke-width="1.5" />
+        <line x1="15" y1="9" x2="19" y2="4" stroke="#000" stroke-width="1.5" />
+        <line x1="5" y1="19" x2="9" y2="14" stroke="#000" stroke-width="1.5" />
+        <line x1="15" y1="19" x2="19" y2="14" stroke="#000" stroke-width="1.5" />
+      </svg>
+    </button>
+  </div>
+
+  <canvas id="canvas"></canvas>
+
+  <script type="module" src="./lab4.js"></script>
+</body>
+</html>
