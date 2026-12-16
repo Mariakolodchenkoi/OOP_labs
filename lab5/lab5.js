@@ -1,19 +1,36 @@
 import { MyEditor } from './editor.js';
+import { TableWindow } from './table_window.js';
+import { saveShapesToFile, loadShapesFromFile } from './storage.js';
 
 const canvas = document.getElementById('canvas');
-export const editor = new MyEditor(canvas);
+export const editor = MyEditor.getInstance(canvas);
 window.editor = editor;
 
 // клас контролера інтерфейсу та подій
-class Lab4App {
+class Lab5App {
   constructor(canvasEl, editorInstance) {
     this.canvas = canvasEl;
     this.editor = editorInstance;
     this.nav = document.querySelector('nav');
     this.toolbar = document.querySelector('.toolbar');
     this.typeButtons = document.querySelectorAll('[data-type]');
+
+    // бонуси 1 і 2: вікно таблиці та колбеки виділення і видалення фігури
+    this.table = new TableWindow({
+      onSelect: (index) => this.editor.selectShape(index),
+      onDelete: (index) => this.editor.removeShape(index),
+    });
+
+    // оновлюємо таблицю при змінах у редакторі
+    this.editor.onChange = () => this.refresh();
     this.updateActive(this.editor.type);
     this.bindEvents();
+    this.refresh();
+  }
+
+  // оновлюємо рядки таблиці
+  refresh() {
+    this.table.render(this.editor.getShapes(), this.editor.selectedIndex);
   }
 
   // підсвічує активний тип фігури в меню та тулбарі
@@ -46,6 +63,12 @@ class Lab4App {
 
   // обробник кліків по списку верхнього меню
   onNavClick(e) {
+    if (e.target.closest('#cmdTable')) {
+      this.table.toggle();
+      this.refresh();
+      return;
+    }
+
     const menuBtn = e.target.closest('.menu-btn');
     if (menuBtn) {
       const menu = menuBtn.closest('.menu');
@@ -55,6 +78,12 @@ class Lab4App {
       const isOpen = menu.classList.contains('open');
       this.closeAllMenus();
       if (!isOpen) menu.classList.add('open');
+      return;
+    }
+
+    if (e.target.closest('#cmdSave')) {
+      saveShapesToFile(this.editor.getShapes());
+      this.closeAllMenus();
       return;
     }
 
@@ -76,6 +105,15 @@ class Lab4App {
     this.nav?.addEventListener('click', (e) => this.onNavClick(e));
     this.toolbar?.addEventListener('click', (e) => this.onToolbarClick(e));
 
+    // бонус 3: завантажуємо фігури з файлу та оновлюємо полотно й таблицю
+    document.querySelector('#cmdLoad')?.addEventListener('change', async (e) => {
+      const file = e.target.files?.[0];
+      if (!file) return;
+      this.editor.setShapes(await loadShapesFromFile(file));
+      e.target.value = '';
+      this.closeAllMenus();
+    });
+
     document.addEventListener('click', (e) => {
       if (!e.target.closest('.menu')) {
         this.closeAllMenus();
@@ -83,6 +121,8 @@ class Lab4App {
     });
 
     window.addEventListener('resize', () => this.editor.resize());
+    // закриваємо вікно таблиці при виході з програми
+    window.addEventListener('beforeunload', () => this.table.close());
 
     // натискання лівої кнопки миші починається створення нової фігури
     this.canvas?.addEventListener('mousedown', (e) => {
@@ -98,7 +138,7 @@ class Lab4App {
       this.editor.onMove(p.x, p.y);
     });
 
-   // відпускання лівої кнопки миші фіксує фігуру у масиві
+    // відпускання лівої кнопки миші фіксує фігуру у масиві
     window.addEventListener('mouseup', (e) => {
       if (e.button === 0) {
         const p = this.getPos(e);
@@ -108,4 +148,4 @@ class Lab4App {
   }
 }
 
-export const lab4App = new Lab4App(canvas, editor);
+export const lab5App = new Lab5App(canvas, editor);

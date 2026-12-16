@@ -15,8 +15,8 @@ constructor(canvas) {
     this.type = 'point';
     this.selectedIndex = -1;
     this.draft = null;
-    this.canvas = null;
-    this.ctx = null;
+    this.canvas = canvas || null;
+    this.ctx = canvas ? canvas.getContext('2d') : null;
     this.onChange = null;
 
     this.resize();
@@ -44,8 +44,8 @@ constructor(canvas) {
   }
 
   // створює об'єкт обраної фігури в точці (x, y)
-  createShape(x, y) {
-    switch (this.type) {
+  createShape(x, y, type = this.type) {
+    switch (type) {
     case 'line': return new LineShape(x, y);
     case 'rect': return new RectShape(x, y);
     case 'ellipse': return new EllipseShape(x, y);

@@ -4,18 +4,22 @@
   <meta charset="UTF-8">
   <title>Лабораторна №5</title>
   <style>
-    body { margin: 0; }
+    * { box-sizing: border-box; }
+    body { margin: 0; font-family: sans-serif; }
     nav { padding: 4px; background: #eee; }
     .menu { display: inline-block; position: relative; margin-right: 8px; }
-    .dropdown { display: none; position: absolute; top: 100%; left: 0; background: #fff; border: 1px solid #000; }
+    .dropdown { display: none; position: absolute; top: 100%; left: 0; background: #fff; border: 1px solid #000; z-index: 10; min-width: 170px; }
     .menu.open .dropdown { display: block; }
-    .dropdown button { display: block; width: 100%; text-align: left; }
-    canvas { display: block; width: 100vw; height: calc(100vh - 30px); }
+    .dropdown button,
+    .dropdown label { display: block; width: 100%; text-align: left; padding: 4px 8px; background: #fff; border: 0; cursor: pointer; font-size: 14px; }
+    .dropdown button:hover,
+    .dropdown label:hover { background: #eef4ff; }
     .toolbar { display: flex; gap: 6px; padding: 4px; background: #f5f5f5; align-items: center; }
     .tool-btn { display: inline-flex; align-items: center; justify-content: center; width: 32px; height: 32px; padding: 0; background: #fff; border: 1px solid #666; cursor: pointer; }
     .tool-btn svg { width: 22px; height: 22px; pointer-events: none; display: block; }
     .tool-btn.active { outline: 2px solid #000; background: #dce8ff; }
-    .table-window { position: fixed; top: 72px; right: 10px; background: #fff; border: 1px solid #000; padding: 6px; z-index: 20; max-height: 75vh; overflow: auto; }
+    canvas { display: block; width: 100vw; height: calc(100vh - 76px); }
+    .table-window { position: fixed; top: 78px; right: 10px; background: #fff; border: 1px solid #000; padding: 6px; z-index: 20; max-height: 75vh; overflow: auto; }
     .table-row { display: flex; align-items: center; justify-content: space-between; gap: 8px; padding: 3px 6px; border-bottom: 1px solid #ccc; cursor: pointer; white-space: nowrap; }
     .table-row.selected { background: #dce8ff; }
   </style>
@@ -69,10 +73,9 @@
     <button class="tool-btn" data-type="ellipse" title="Еліпс" aria-label="Еліпс" type="button">
       <svg viewBox="0 0 24 24" aria-hidden="true">
         <ellipse cx="12" cy="12" rx="9" ry="6" fill="none" stroke="#000" stroke-width="2.2" />
-        </svg>
+      </svg>
     </button>
-
-        <button class="tool-btn" data-type="lineWithCircles" title="Лінія з кружечками" aria-label="Лінія з кружечками" type="button">
+    <button class="tool-btn" data-type="lineWithCircles" title="Лінія з кружечками" aria-label="Лінія з кружечками" type="button">
       <svg viewBox="0 0 24 24" aria-hidden="true">
         <line x1="6" y1="18" x2="18" y2="6" stroke="#000" stroke-width="1.8" />
         <circle cx="6" cy="18" r="2.8" fill="#fff" stroke="#000" stroke-width="1.6" />
