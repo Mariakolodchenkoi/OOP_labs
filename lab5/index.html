@@ -2,7 +2,7 @@
 <html lang="uk">
 <head>
   <meta charset="UTF-8">
-  <title>Лабораторна №4</title>
+  <title>Лабораторна №5</title>
   <style>
     body { margin: 0; }
     nav { padding: 4px; background: #eee; }
@@ -15,6 +15,9 @@
     .tool-btn { display: inline-flex; align-items: center; justify-content: center; width: 32px; height: 32px; padding: 0; background: #fff; border: 1px solid #666; cursor: pointer; }
     .tool-btn svg { width: 22px; height: 22px; pointer-events: none; display: block; }
     .tool-btn.active { outline: 2px solid #000; background: #dce8ff; }
+    .table-window { position: fixed; top: 72px; right: 10px; background: #fff; border: 1px solid #000; padding: 6px; z-index: 20; max-height: 75vh; overflow: auto; }
+    .table-row { display: flex; align-items: center; justify-content: space-between; gap: 8px; padding: 3px 6px; border-bottom: 1px solid #ccc; cursor: pointer; white-space: nowrap; }
+    .table-row.selected { background: #dce8ff; }
   </style>
 </head>
 <body>
@@ -23,6 +26,9 @@
       <button class="menu-btn" type="button">Файл</button>
       <div class="dropdown">
         <button id="cmdClear" type="button">Очистити</button>
+        <button id="cmdSave" type="button">Зберегти у файл</button>
+        <label for="cmdLoad">Завантажити з файлу</label>
+        <input id="cmdLoad" type="file" accept=".json,application/json" hidden>
       </div>
     </div>
     <div class="menu">
@@ -35,6 +41,9 @@
         <button id="cmdLineWithCircles" data-type="lineWithCircles" type="button">Лінія з кружечками</button>
         <button id="cmdCube" data-type="cube" type="button">Каркас куба</button>
       </div>
+    </div>
+    <div class="menu">
+      <button id="cmdTable" class="menu-btn" type="button">Таблиця</button>
     </div>
     <div class="menu">
       <button class="menu-btn" type="button">Довідка</button>
@@ -84,6 +93,6 @@
 
   <canvas id="canvas"></canvas>
 
-  <script type="module" src="./lab4.js"></script>
+  <script type="module" src="./lab5.js"></script>
 </body>
 </html>
