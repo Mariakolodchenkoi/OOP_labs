@@ -2,6 +2,7 @@ import { MyEditor } from './editor.js';
 
 const canvas = document.getElementById('canvas');
 export const editor = new MyEditor(canvas);
+window.editor = editor;
 
 // клас контролера інтерфейсу та подій
 class Lab4App {

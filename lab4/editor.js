@@ -16,6 +16,7 @@ export class MyEditor {
 
   // підганяє розмір полотна під реальний розмір елемента на сторінці
   resize() {
+    if (!this.canvas || !this.ctx) return;
     const r = this.canvas.getBoundingClientRect();
     this.canvas.width = Math.max(1, Math.floor(r.width));
     this.canvas.height = Math.max(1, Math.floor(r.height));
@@ -29,12 +30,20 @@ export class MyEditor {
 
   // створює об'єкт обраної фігури в точці (x, y)
   createShape(x, y) {
-    if (this.type === 'line') return new LineShape(x, y);
-    if (this.type === 'rect') return new RectShape(x, y);
-    if (this.type === 'ellipse') return new EllipseShape(x, y);
-    if (this.type === 'line-circles') return new LineWithCirclesShape(x, y);
-    if (this.type === 'cube') return new CubeFrameShape(x, y);
-    return new PointShape(x, y);
+    switch (this.type) {
+    case 'line':
+      return new LineShape(x, y);
+    case 'rect':
+      return new RectShape(x, y);
+    case 'ellipse':
+      return new EllipseShape(x, y);
+    case 'lineWithCircles':
+      return new LineWithCirclesShape(x, y);
+    case 'cube':
+      return new CubeFrameShape(x, y);
+    default:
+      return new PointShape(x, y);
+    }
   }
 
   // початок малювання: створюємо чернетку, якщо ще є місце в масиві
@@ -46,14 +55,14 @@ export class MyEditor {
 
   // ведемо мишу: оновлюємо кінцеву точку і перемальовуємо гумовий слід
   onMove(x, y) {
-    if (!this.draft) return;
+    if (!this.ctx || !this.draft) return;
     this.draft.setEnd?.(x, y); // якщо метод setEnd є, оновлюємо внутрішні частини складної фігури
     this.redraw();
   }
 
   // відпускаємо кнопку: записуємо фігуру в масив і прибираємо чернетку
   onUp(x, y) {
-    if (!this.draft) return;
+    if (!this.ctx || !this.draft) return;
     this.draft.setEnd?.(x, y);
     this.pcshape[this.count++] = this.draft;
     this.draft = null;
@@ -62,6 +71,7 @@ export class MyEditor {
 
   // очищає масив фігур і полотно
   clear() {
+    if (!this.ctx) return;
     this.pcshape.fill(null);
     this.count = 0;
     this.draft = null;
@@ -70,6 +80,7 @@ export class MyEditor {
 
   // малює всі готові фігури, а зверху - поточний слід
   redraw() {
+    if (!this.ctx || !this.canvas) return;
     this.ctx.clearRect(0, 0, this.canvas.width, this.canvas.height);
     for (let i = 0; i < this.count; i++) {
       this.pcshape[i].draw(this.ctx);

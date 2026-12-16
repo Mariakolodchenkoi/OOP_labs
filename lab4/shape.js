@@ -81,33 +81,37 @@ export class EllipseShape extends Shape {
 export class LineWithCirclesShape extends Shape {
   constructor(x1, y1) {
     super(x1, y1);
-    this.r = 5;
-    this.line = new LineShape(x1, y1); // сама лінія з тих самих координат
-    this.c1 = new EllipseShape(x1, y1); // стартовий кружечок
-    this.c2 = new EllipseShape(x1, y1); // кінцевий кружечок
+    this.radius = 7;
+    this.line = new LineShape(x1, y1);
+    this.startCircle = new EllipseShape(x1, y1);
+    this.endCircle = new EllipseShape(x1, y1);
     this.setEnd(x1, y1);
   }
 
-  // синхронізуємо лінію та правий кружечок при русі миші
+  placeCircle(circle, cx, cy) {
+    circle.x1 = cx;
+    circle.y1 = cy;
+    circle.x2 = cx + this.radius;
+    circle.y2 = cy + this.radius;
+  }
+
   setEnd(x2, y2) {
     super.setEnd(x2, y2);
     this.line.setEnd(x2, y2);
-    this.c1.x2 = this.x1 + this.r;
-    this.c1.y2 = this.y1 + this.r;
-    this.c2.x1 = x2;
-    this.c2.y1 = y2;
-    this.c2.x2 = x2 + this.r;
-    this.c2.y2 = y2 + this.r;
+    this.placeCircle(this.startCircle, this.x1, this.y1);
+    this.placeCircle(this.endCircle, this.x2, this.y2);
   }
 
-  // викликаємо show() з LineShape та EllipseShape
   show(ctx) {
     LineShape.prototype.show.call(this.line, ctx);
-    EllipseShape.prototype.show.call(this.c1, ctx);
-    EllipseShape.prototype.show.call(this.c2, ctx);
+
+    ctx.save();
+    ctx.setLineDash([]);
+    EllipseShape.prototype.show.call(this.startCircle, ctx);
+    EllipseShape.prototype.show.call(this.endCircle, ctx);
+    ctx.restore();
   }
 }
-
 // каркас куба: композиція з двох прямокутників і чотирьох ліній-ребер
 export class CubeFrameShape extends Shape {
   constructor(x1, y1) {
