@@ -77,7 +77,7 @@ export class EllipseShape extends Shape {
   }
 }
 
-// композиція замість множинного спадкування
+// композиція
 export class LineWithCirclesShape extends Shape {
   constructor(x1, y1) {
     super(x1, y1);
@@ -112,6 +112,7 @@ export class LineWithCirclesShape extends Shape {
     ctx.restore();
   }
 }
+
 // каркас куба: композиція з двох прямокутників і чотирьох ліній-ребер
 export class CubeFrameShape extends Shape {
   constructor(x1, y1) {
