@@ -11,6 +11,19 @@ export class TableWindow {
     this.el.innerHTML = `<div class="table-window__list"></div>`;
     this.list = this.el.querySelector('.table-window__list');
     document.body.appendChild(this.el);
+
+  // бонус 1: клік по рядку передає індекс для виділення фігури на полотні
+    this.el.addEventListener('click', (e) => {
+      if (e.target.closest('button[data-del]')) return;
+      const row = e.target.closest('.table-row');
+      if (row) this.onSelect?.(Number(row.dataset.row));
+    });
+
+    // бонус 2: клік по кнопці видалення передає індекс для видалення фігури з масиву
+    this.el.addEventListener('click', (e) => {
+      const btn = e.target.closest('button[data-del]');
+      if (btn) this.onDelete?.(Number(btn.dataset.del));
+    });
   }
 
   // перемикаємо видимість вікна таблиці
@@ -25,20 +38,11 @@ export class TableWindow {
 
   // малюємо кожен об'єкт одним рядком у коді
   render(shapes, selectedIndex) {
-    this.list.innerHTML = shapes.map((s, i) => `<div class="table-row${i === selectedIndex ? ' selected' : ''}" data-row="${i}"><span>#${i + 1} ${s.constructor.name} 
-    (${Math.round(s.x1)}, ${Math.round(s.y1)}) → (${Math.round(s.x2)}, ${Math.round(s.y2)})</span><button type="button" data-del="${i}">✕</button></div>`).join('');
-
-    // бонус 1: клік по рядку передає індекс для виділення фігури на полотні
-    this.list.querySelectorAll('.table-row').forEach((row) => {
-      row.addEventListener('click', () => this.onSelect(Number(row.dataset.row)));
-    });
-
-    // бонус 2: клік по кнопці видалення передає індекс для видалення фігури з масиву
-    this.list.querySelectorAll('button[data-del]').forEach((btn) => {
-      btn.addEventListener('click', (e) => {
-        e.stopPropagation();
-        this.onDelete(Number(btn.dataset.del));
-      });
-    });
+    this.list.innerHTML = shapes
+      .map(
+        (s, i) =>
+          `<div class="table-row${i === selectedIndex ? ' selected' : ''}" data-row="${i}"><span>#${i + 1} ${s.constructor.name} (${Math.round(s.x1)}, ${Math.round(s.y1)}) → (${Math.round(s.x2)}, ${Math.round(s.y2)})</span><button type="button" data-del="${i}">✕</button></div>`
+      )
+      .join('');
   }
 }
