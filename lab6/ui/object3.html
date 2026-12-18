@@ -1,0 +1,58 @@
+<!doctype html>
+<html lang="uk">
+<head>
+  <meta charset="utf-8">
+  <title>Object3 — Графік y = f(x)</title>
+</head>
+<body>
+  <h3 id="meta">Object3 — очікування</h3>
+  <canvas id="c" width="680" height="340" style="border:1px solid #333"></canvas>
+
+  <script>
+    const { ipcRenderer } = require('electron');
+    const canvas = document.getElementById('c');
+    const ctx = canvas.getContext('2d');
+    const meta = document.getElementById('meta');
+
+    function draw(s) {
+      const vals = Array.isArray(s?.values) ? s.values : [];
+      meta.textContent = `Object3 y = f(x) — точок: ${vals.length}` + (s?.matched ? ' (synced)' : '');
+
+      ctx.clearRect(0, 0, canvas.width, canvas.height);
+      if (vals.length < 2) {
+        ctx.fillText('Немає даних у буфері обміну', 20, 40);
+        return;
+      }
+
+      let min = Math.min(...vals);
+      let max = Math.max(...vals);
+      if (min === max) { min -= 1; max += 1; }
+
+      const pad = 44;
+      const w = canvas.width - pad * 2;
+      const h = canvas.height - pad * 2;
+
+      ctx.beginPath();
+      ctx.moveTo(pad, pad);
+      ctx.lineTo(pad, pad + h);
+      ctx.lineTo(pad + w, pad + h);
+      ctx.stroke();
+
+      ctx.fillText(max.toFixed(2), 4, pad + 6);
+      ctx.fillText(min.toFixed(2), 4, pad + h);
+
+      ctx.beginPath();
+      vals.forEach((v, i) => {
+        const x = pad + (i / (vals.length - 1)) * w;
+        const y = pad + (1 - (v - min) / (max - min)) * h;
+        if (i === 0) ctx.moveTo(x, y);
+        else ctx.lineTo(x, y);
+      });
+      ctx.stroke();
+    }
+
+    ipcRenderer.on('state', (_, s) => draw(s));
+    ipcRenderer.invoke('get-state').then(draw);
+  </script>
+</body>
+</html>

@@ -1,0 +1,46 @@
+<!doctype html>
+<html lang="uk">
+<head>
+  <meta charset="utf-8">
+  <title>Лаб6 — Варіант 3</title>
+</head>
+<body>
+  <h3>Лаб6 — Варіант 3</h3>
+  <button id="openDlg" type="button">Задати параметри</button>
+  <pre id="log"></pre>
+
+  <dialog id="dlg">
+    <form method="dialog">
+      <p>n: <input id="n" type="number" value="12" min="2" required></p>
+      <p>Min: <input id="min" type="number" value="-10" step="any" required></p>
+      <p>Max: <input id="max" type="number" value="10" step="any" required></p>
+      <button value="cancel" formnovalidate>Відміна</button>
+      <button value="ok">Виконати</button>
+    </form>
+  </dialog>
+
+  <script>
+    const { ipcRenderer } = require('electron');
+    const dlg = document.getElementById('dlg');
+    const log = document.getElementById('log');
+    const nInput = document.getElementById('n');
+    const minInput = document.getElementById('min');
+    const maxInput = document.getElementById('max');
+
+    document.getElementById('openDlg').onclick = () => dlg.showModal();
+    ipcRenderer.on('open-dialog', () => dlg.showModal());
+    ipcRenderer.on('log', (_, msg) => {
+      log.textContent += msg + '\n';
+    });
+
+    dlg.addEventListener('close', () => {
+      if (dlg.returnValue !== 'ok') return;
+      ipcRenderer.send('run-params', {
+        n: Number(nInput.value),
+        min: Number(minInput.value),
+        max: Number(maxInput.value),
+      });
+    });
+  </script>
+</body>
+</html>

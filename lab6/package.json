@@ -1,0 +1,9 @@
+{
+  "name": "lab6-v3-electron",
+  "version": "1.0.0",
+  "type": "module",
+  "private": true,
+  "devDependencies": {
+    "electron": "^33.0.0"
+  }
+}
