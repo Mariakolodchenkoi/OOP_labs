@@ -103,13 +103,9 @@ export class LineWithCirclesShape extends Shape {
   }
 
   show(ctx) {
-    LineShape.prototype.show.call(this.line, ctx);
-
-    ctx.save();
-    ctx.setLineDash([]);
-    EllipseShape.prototype.show.call(this.startCircle, ctx);
-    EllipseShape.prototype.show.call(this.endCircle, ctx);
-    ctx.restore();
+    this.line.show(ctx);
+    this.startCircle.show(ctx);
+    this.endCircle.show(ctx);
   }
 }
 
@@ -160,10 +156,10 @@ export class CubeFrameShape extends Shape {
     });
   }
 
-  // викликаємо show() з RectShape та LineShape
-  show(ctx) {
-    RectShape.prototype.show.call(this.back, ctx);
-    this.edges.forEach((edge) => LineShape.prototype.show.call(edge, ctx));
-    RectShape.prototype.show.call(this.front, ctx);
+  // викликаємо show 
+    show(ctx) {
+    this.back.show(ctx);
+    this.edges.forEach((edge) => edge.show(ctx));
+    this.front.show(ctx);
   }
 }
