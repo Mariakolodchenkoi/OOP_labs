@@ -2,7 +2,7 @@ import { app, BrowserWindow, ipcMain, screen } from 'electron';
 import crypto from 'node:crypto';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
-import { CLIP_MAGIC, PORTS, TABLE_COLS, validateParams, writeClipboardText } from './common.js';
+import { formatPayload, PORTS, TABLE_COLS, validateParams } from './common.js';
 import { createLineServer } from './netmsg.js';
 
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
@@ -41,11 +41,12 @@ app.whenReady().then(() => {
     const values = Array.from({ length: n }, () => min + Math.random() * (max - min));
     const nonce = crypto.randomBytes(4).toString('hex');
 
-    writeClipboardText(`${CLIP_MAGIC} ${n} ${nonce} ${values.map((v) => v.toFixed(8)).join(' ')}`);
+    const payload = formatPayload(nonce, values);
+
     state = { n, min, max, nonce, cols: TABLE_COLS, values };
     win?.webContents.send('state', state);
     win?.show();
 
-    return reply(`OK ${n} ${nonce}`);
+        return reply(`OK ${payload}`);
   });
 });

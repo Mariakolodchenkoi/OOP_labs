@@ -20,7 +20,7 @@
 
       ctx.clearRect(0, 0, canvas.width, canvas.height);
       if (vals.length < 2) {
-        ctx.fillText('Немає даних у буфері обміну', 20, 40);
+        ctx.fillText('Немає даних для графіка', 20, 40);
         return;
       }
 
@@ -41,14 +41,20 @@
       ctx.fillText(max.toFixed(2), 4, pad + 6);
       ctx.fillText(min.toFixed(2), 4, pad + h);
 
+      const pts = vals.map((v, i) => ({
+        x: pad + (i / (vals.length - 1)) * w,
+        y: pad + (1 - (v - min) / (max - min)) * h,
+      }));
+
       ctx.beginPath();
-      vals.forEach((v, i) => {
-        const x = pad + (i / (vals.length - 1)) * w;
-        const y = pad + (1 - (v - min) / (max - min)) * h;
-        if (i === 0) ctx.moveTo(x, y);
-        else ctx.lineTo(x, y);
-      });
+      pts.forEach((p, i) => (i === 0 ? ctx.moveTo(p.x, p.y) : ctx.lineTo(p.x, p.y)));
       ctx.stroke();
+
+      for (const p of pts) {
+        ctx.beginPath();
+        ctx.arc(p.x, p.y, 3, 0, Math.PI * 2);
+        ctx.fill();
+      }
     }
 
     ipcRenderer.on('state', (_, s) => draw(s));

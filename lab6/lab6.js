@@ -15,7 +15,7 @@ const log = (msg) => win?.webContents.send('log', msg);
 
 function cleanEnv() {
   const env = { ...process.env };
-  delete env.ELECTRON_RUN_AS_NODE;
+  //delete env.ELECTRON_RUN_AS_NODE;
   return env;
 }
 
@@ -85,8 +85,11 @@ app.whenReady().then(() => {
       log(`Object2: ${r2}`);
       if (!r2.startsWith('OK ')) return;
 
-      const nonce = r2.split(/\s+/)[2] || '';
-      const r3 = await sendCmd(PORTS.obj3, `PLOT ${n} ${nonce}`, 5000);
+      const payload = r2.slice(3).trim();
+      const [, nS = String(n), nonce = ''] = payload.split(/\s+/);
+      log(`Object2: OK ${nS} ${nonce}`);
+
+      const r3 = await sendCmd(PORTS.obj3, `PLOT ${nS} ${nonce} ${payload}`, 5000);
       log(`Object3: ${r3}`);
     } catch (e) {
       log(`Помилка: ${e.message}`);

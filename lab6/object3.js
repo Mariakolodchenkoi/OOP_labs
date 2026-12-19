@@ -1,7 +1,7 @@
 import { app, BrowserWindow, ipcMain, screen } from 'electron';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
-import { parseClipPayload, PORTS, readClipboardText } from './common.js';
+import { parseClipPayload, PORTS } from './common.js';
 import { createLineServer } from './netmsg.js';
 
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
@@ -33,8 +33,8 @@ app.whenReady().then(() => {
 
     if (!cmd.startsWith('PLOT')) return reply('ERR unknown');
 
-    const [, nS, nonce = ''] = cmd.split(/\s+/);
-    state = parseClipPayload(readClipboardText(), Number(nS) || 0, nonce);
+    const [, nS = '0', nonce = '', ...rest] = cmd.split(/\s+/);
+    state = parseClipPayload(rest.join(' '), Number(nS) || 0, nonce);
     win?.webContents.send('state', state);
     win?.show();
 
